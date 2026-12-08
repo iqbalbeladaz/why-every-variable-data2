@@ -17,6 +17,7 @@ def main() -> None:
         raise ValueError("entry must be one trimmed line, exactly as judged")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
+    # One trailing newline: the judged text stays the single line above.
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
