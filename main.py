@@ -13,6 +13,8 @@ ENTRY = 'I renamed every variable to data2 because data was already taken, and l
 def main() -> None:
     if not (1 <= len(ENTRY) <= 200) or not ENTRY.strip():
         raise ValueError("entry must be 1-200 characters and not only whitespace")
+    if "\n" in ENTRY or ENTRY != ENTRY.strip():
+        raise ValueError("entry must be one trimmed line, exactly as judged")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
